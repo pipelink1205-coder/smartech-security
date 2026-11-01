@@ -4,7 +4,7 @@ Sitio web y panel interno de **Smart Tech Security** (Envigado, Antioquia): segu
 
 ## Stack
 
-- **Laravel 12** · PHP 8.2+ (producción en IIS con PHP 8.5)
+- **Laravel 12** · PHP 8.2+ (producción en **Hostinger VPS**, `/var/www/smartech`)
 - **Livewire 4** (componentes en `app/Livewire`) + Alpine.js (incluido con Livewire)
 - **Filament 5** para el panel `/admin` (`app/Filament/Resources`)
 - Blade + CSS propio, **sin Tailwind ni Vite en el front público**: los estilos viven en `public/css/app.css` (global) y `public/css/ph.css` (nicho unidades residenciales). JS en `public/js/app.js`.
@@ -33,7 +33,7 @@ php artisan config:clear && php artisan route:clear && php artisan view:clear
 | Nicho unidades residenciales (PH) | contenido en **`config/propiedad-horizontal.php`**, lógica en `app/Support/PropiedadHorizontal.php`, controlador `PropiedadHorizontalController`, vistas `resources/views/pages/ph/*`, form `app/Livewire/PhDiagnosticForm.php` |
 | Barra de acción móvil | `resources/views/components/mobile-cta.blade.php` |
 | Leads / cotizaciones | modelo `Quote` (todos los formularios guardan aquí) + recurso Filament `Quotes` |
-| Despliegue | `deploy-iis.bat` en el servidor (git pull, composer, migrate, seeders, limpiar caché) |
+| Despliegue | **`bash deploy.sh`** en el VPS (git pull, composer si cambió el lock, migrate, ServiceSeeder, `optimize:clear`, `queue:restart`, permisos). `deploy-iis.bat` es del servidor IIS anterior: **obsoleto** |
 
 ### Nicho unidades residenciales
 
@@ -44,7 +44,7 @@ php artisan config:clear && php artisan route:clear && php artisan view:clear
 
 ## Reglas de trabajo
 
-1. **Rama por cambio** (`feature/...`, `fix/...`); no trabajar directo en `master`. El dueño revisa, fusiona y hace `pull` en el servidor.
+1. **Rama por cambio** (`feature/...`, `fix/...`); no trabajar directo en `master`. El dueño revisa, fusiona y despliega con `bash deploy.sh` en el VPS.
 2. **Nunca** commitear `.env`, credenciales ni contraseñas de correo. El `.env` local usa `MAIL_MAILER=log`; producción usa `smtp`.
 3. **Nunca** correr `php artisan queue:retry all` en local: hay correos de cotizaciones viejas (`QuoteGenerated`) que irían a clientes reales.
 4. Correr `php artisan test` antes de cada commit. Si cambias el menú o las páginas PH, actualizar `tests/Feature/NavServicesDropdownTest.php` y `PropiedadHorizontalPagesTest.php`.

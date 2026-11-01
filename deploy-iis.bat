@@ -1,4 +1,5 @@
 @echo off
+rem OBSOLETO: la produccion ya no esta en IIS sino en Hostinger VPS. Usar deploy.sh.
 setlocal
 
 rem Produccion IIS: C:\inetpub\wwwroot\smartech
