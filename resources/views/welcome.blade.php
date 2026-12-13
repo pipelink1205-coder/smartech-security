@@ -11,6 +11,7 @@
             <x-hero-tech-intro />
         </div>
         @include('components.services-strip')
+        <x-services-carousel :services="$services" />
     </x-site-page>
 
     <x-site-page id="servicios">
