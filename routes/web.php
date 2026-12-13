@@ -5,6 +5,7 @@ use App\Http\Controllers\CollectionAccountController;
 use App\Http\Controllers\ElectronicInvoiceController;
 use App\Http\Controllers\EmployeeCardController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PostController;
 use App\Http\Controllers\PropiedadHorizontalController;
 use App\Http\Controllers\QuoteController;
 use App\Http\Controllers\SitemapController;
@@ -56,6 +57,8 @@ Route::get('/cuenta-de-cobro/{account}/pdf', [CollectionAccountController::class
 Route::get('/servicios', [HomeController::class, 'servicios'])->name('servicios');
 Route::get('/servicios/{service:slug}', [HomeController::class, 'servicioShow'])->name('servicios.show');
 Route::get('/proyectos', [HomeController::class, 'proyectos'])->name('proyectos');
+Route::get('/novedades', [PostController::class, 'index'])->name('novedades');
+Route::get('/novedades/{post:slug}', [PostController::class, 'show'])->name('novedades.show');
 Route::get('/contacto', [HomeController::class, 'contacto'])->name('contacto');
 // Nicho Propiedad Horizontal (unidades / conjuntos residenciales) · landings SEO
 Route::get('/unidades-residenciales', [PropiedadHorizontalController::class, 'hub'])->name('ph.hub');

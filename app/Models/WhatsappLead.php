@@ -32,6 +32,7 @@ class WhatsappLead extends Model
         'contact' => 'Contacto',
         'footer' => 'Pie de página',
         'legal' => 'Página legal',
+        'post_detail' => 'Novedad / oferta',
         'link' => 'Enlace del sitio',
     ];
 

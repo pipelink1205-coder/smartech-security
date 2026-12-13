@@ -18,6 +18,10 @@ return [
             'title' => 'Proyectos de seguridad y tecnología | Smart Tech Security',
             'description' => 'Instalaciones reales de cámaras, energía solar, IPTV, redes y automatización en hogares, empresas y hoteles de Medellín y el Valle de Aburrá.',
         ],
+        'novedades' => [
+            'title' => 'Novedades y ofertas | Smart Tech Security',
+            'description' => 'Noticias, ofertas y promociones vigentes en seguridad electrónica, IPTV para hoteles, redes y tecnología en Medellín y el Valle de Aburrá.',
+        ],
         'contacto' => [
             'title' => 'Contacto y cotización | Smart Tech Security',
             'description' => 'Solicita visita técnica gratuita o cotización. Sede en Envigado. WhatsApp y formulario para Medellín y el Valle de Aburrá.',

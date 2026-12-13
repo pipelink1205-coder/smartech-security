@@ -31,6 +31,9 @@ php artisan config:clear && php artisan route:clear && php artisan view:clear
 | Páginas de servicio | `resources/views/pages/servicio-show.blade.php` (genérica) y `pages/servicios/{slug}.blade.php` (landings propias: outsourcing-ti, desarrollo-software) |
 | Contacto contextual por servicio | `app/Livewire/ServiceLeadForm.php` + preguntas en **`config/lead-forms.php`** + `components/service-contact.blade.php` |
 | Nicho unidades residenciales (PH) | contenido en **`config/propiedad-horizontal.php`**, lógica en `app/Support/PropiedadHorizontal.php`, controlador `PropiedadHorizontalController`, vistas `resources/views/pages/ph/*`, form `app/Livewire/PhDiagnosticForm.php` |
+| Video de portada / por servicio y galería "Así se ve instalado" | campos `video` (HomeCover, Service) y `gallery` (Service); componentes `ambient-video`, `service-gallery`; JS `public/js/media.js`; rutas de archivos con `app/Support/PublicMedia.php` |
+| Carrusel de servicios en el inicio | `components/services-carousel.blade.php` + `public/js/carousel.js` (reutilizable) |
+| Publicaciones (noticias, ofertas, promociones) | modelo `Post`, recurso Filament `Posts`, `PostController` (`/novedades`, `/novedades/{slug}`), franja del inicio `components/posts-strip`, franja dentro del servicio `components/service-promo` |
 | Barra de acción móvil | `resources/views/components/mobile-cta.blade.php` |
 | Leads / cotizaciones | modelo `Quote` (todos los formularios guardan aquí) + recurso Filament `Quotes` |
 | Despliegue | **`bash deploy.sh`** en el VPS (git pull, composer si cambió el lock, migrate, ServiceSeeder, `optimize:clear`, `queue:restart`, permisos). `deploy-iis.bat` es del servidor IIS anterior: **obsoleto** |

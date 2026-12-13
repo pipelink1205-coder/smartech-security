@@ -34,6 +34,7 @@
             <ul>
                 <li><a href="{{ route('home') }}">Inicio</a></li>
                 <li><a href="{{ route('proyectos') }}">Proyectos</a></li>
+                <li><a href="{{ route('novedades') }}">Novedades y ofertas</a></li>
                 <li><a href="{{ route('home') }}#proceso">Nuestro proceso</a></li>
                 <li><a href="{{ route('home') }}#testimonios">Testimonios</a></li>
                 <li><a href="{{ route('home') }}#faq">Preguntas frecuentes</a></li>

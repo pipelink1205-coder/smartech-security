@@ -44,6 +44,20 @@ class SitemapController extends Controller
             // Si la BD falla, devolvemos al menos las páginas fijas.
         }
 
+        try {
+            $urls[] = ['loc' => $base.'/novedades', 'lastmod' => null, 'changefreq' => 'weekly', 'priority' => '0.6'];
+            foreach (\App\Models\Post::query()->visible()->featuredOrder()->get(['slug', 'updated_at']) as $post) {
+                $urls[] = [
+                    'loc' => $base.'/novedades/'.$post->slug,
+                    'lastmod' => optional($post->updated_at)->toAtomString(),
+                    'changefreq' => 'monthly',
+                    'priority' => '0.5',
+                ];
+            }
+        } catch (Throwable) {
+            // Sin tabla de publicaciones (migración pendiente): se omiten.
+        }
+
         foreach (\App\Support\PropiedadHorizontal::allPaths() as $page) {
             $urls[] = [
                 'loc' => $base.$page['path'],

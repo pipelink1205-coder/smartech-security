@@ -12,6 +12,7 @@
         </div>
         @include('components.services-strip')
         <x-services-carousel :services="$services" />
+        <x-posts-strip />
     </x-site-page>
 
     <x-site-page id="servicios">

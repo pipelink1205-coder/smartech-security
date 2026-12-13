@@ -189,6 +189,32 @@ class Seo
     }
 
     /**
+     * Noticia u oferta publicada (schema.org NewsArticle / Article).
+     *
+     * @return array<string, mixed>
+     */
+    public static function articleGraph(\App\Models\Post $post): array
+    {
+        $node = [
+            '@type' => $post->type === \App\Models\Post::TYPE_NOTICIA ? 'NewsArticle' : 'Article',
+            'headline' => Str::limit($post->title, 110, ''),
+            'description' => Str::limit($post->excerpt, 180, ''),
+            'url' => self::url('/novedades/'.$post->slug),
+            'datePublished' => $post->display_date->toAtomString(),
+            'dateModified' => optional($post->updated_at)->toAtomString() ?? $post->display_date->toAtomString(),
+            'author' => ['@id' => self::url('/').'#business'],
+            'publisher' => ['@id' => self::url('/').'#business'],
+            'mainEntityOfPage' => self::url('/novedades/'.$post->slug),
+        ];
+
+        if ($post->image_url) {
+            $node['image'] = self::url($post->image_url);
+        }
+
+        return $node;
+    }
+
+    /**
      * @param  array<int, array<string, mixed>|null>  $nodes
      * @return array<string, mixed>
      */

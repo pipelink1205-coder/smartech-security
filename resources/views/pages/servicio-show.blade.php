@@ -80,6 +80,8 @@
 
                 <x-service-gallery :service="$service" />
 
+                <x-service-promo :service="$service" />
+
                 @if($service->includes)
                     <section class="sd-block" aria-labelledby="sd-inc">
                         <header class="sd-block-head">
