@@ -160,6 +160,11 @@ class PostsTest extends TestCase
             ->assertSee('Publicación existente');
 
         Livewire::test(CreatePost::class)
+            ->assertSee('Foto y video')
+            ->assertSee('Foto principal')
+            ->assertSee('Video corto (opcional)');
+
+        Livewire::test(CreatePost::class)
             ->fillForm([
                 'type' => Post::TYPE_PROMOCION,
                 'title' => 'Promoción de temporada',
