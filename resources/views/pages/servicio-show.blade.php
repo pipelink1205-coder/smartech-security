@@ -45,6 +45,9 @@
 
                     <figure class="sd-hero-media">
                         <img src="{{ $service->image_url }}" alt="{{ $service->name }}" width="880" height="550" fetchpriority="high" />
+                        @if($service->video_url)
+                            <x-ambient-video :src="$service->video_url" :poster="$service->image_url" class="sd-hero-video" />
+                        @endif
                         @if($service->price_from)
                             <figcaption class="sd-hero-price">
                                 Desde <strong>${{ number_format($service->price_from, 0, ',', '.') }}</strong> COP
@@ -74,6 +77,8 @@
                         </div>
                     </section>
                 @endif
+
+                <x-service-gallery :service="$service" />
 
                 @if($service->includes)
                     <section class="sd-block" aria-labelledby="sd-inc">

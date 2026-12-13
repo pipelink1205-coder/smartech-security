@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Support\PublicMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class Service extends Model
 {
     protected $fillable = [
         'name', 'slug', 'description', 'long_description', 'features', 'highlight', 'icon', 'image',
+        'video', 'gallery',
         'includes', 'process_steps', 'brands', 'standards', 'tools', 'faqs',
         'price_from', 'is_active', 'show_on_home', 'order', 'color',
     ];
@@ -23,6 +26,7 @@ class Service extends Model
         'standards'      => 'array',
         'tools'          => 'array',
         'faqs'           => 'array',
+        'gallery'        => 'array',
     ];
 
     public function projects(): HasMany
@@ -105,6 +109,47 @@ class Service extends Model
         }
 
         return $url;
+    }
+
+    /** Video corto del servicio (mp4/webm en /public), o null. */
+    public function getVideoUrlAttribute(): ?string
+    {
+        return PublicMedia::videoUrl($this->video);
+    }
+
+    /**
+     * Fotos para la galería "Así se ve instalado": primero las cargadas en el servicio,
+     * después las de sus proyectos. Solo archivos que existen; sin duplicados.
+     *
+     * @return Collection<int, array{url: string, caption: string|null}>
+     */
+    public function galleryItems(int $limit = 12): Collection
+    {
+        $own = collect($this->gallery ?? [])
+            ->map(fn ($item) => [
+                'url' => PublicMedia::imageUrl(is_array($item) ? ($item['path'] ?? null) : (string) $item),
+                'caption' => is_array($item) ? (filled($item['caption'] ?? null) ? trim((string) $item['caption']) : null) : null,
+            ]);
+
+        $fromProjects = ProjectImage::query()
+            ->whereIn('project_id', $this->projects()->select('id'))
+            ->with('project:id,title,location')
+            ->orderByDesc('is_cover')
+            ->orderBy('sort_order')
+            ->limit($limit)
+            ->get()
+            ->map(fn (ProjectImage $image) => [
+                'url' => PublicMedia::imageUrl($image->path),
+                'caption' => $image->caption
+                    ?: collect([$image->project?->title, $image->project?->location])->filter()->implode(' · ')
+                    ?: null,
+            ]);
+
+        return $own->concat($fromProjects)
+            ->filter(fn (array $item) => $item['url'] !== null)
+            ->unique(fn (array $item) => strtok($item['url'], '?'))
+            ->take($limit)
+            ->values();
     }
 
     /**

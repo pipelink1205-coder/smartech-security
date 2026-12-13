@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PublicMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
@@ -25,7 +26,7 @@ class HomeCover extends Model
 
     protected $fillable = [
         'name', 'slug', 'kind', 'badge', 'title', 'subtitle',
-        'image', 'image_alt',
+        'image', 'image_alt', 'video',
         'cta_primary_label', 'cta_primary_url',
         'cta_secondary_label', 'cta_secondary_url',
         'strip_label', 'strip_highlights', 'stats',
@@ -253,6 +254,12 @@ class HomeCover extends Model
         $path = public_path($fallback);
 
         return asset($fallback).'?v='.(@filemtime($path) ?: time());
+    }
+
+    /** Video corto de portada (mp4/webm en /public), o null para mostrar solo la foto. */
+    public function getVideoUrlAttribute(): ?string
+    {
+        return PublicMedia::videoUrl($this->video);
     }
 
     protected static function previewFromRequest(): ?self

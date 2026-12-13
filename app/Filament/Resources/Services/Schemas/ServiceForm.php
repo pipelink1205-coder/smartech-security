@@ -91,6 +91,29 @@ class ServiceForm
                         PublicAssetUpload::image('image', 'images/services')
                             ->label('Imagen del servicio')
                             ->columnSpanFull(),
+                        PublicAssetUpload::video('video', 'videos/servicios')
+                            ->label('Video corto del servicio (opcional)')
+                            ->columnSpanFull(),
+                        Repeater::make('gallery')
+                            ->label('Galería "Así se ve instalado"')
+                            ->helperText('Solo fotos reales de instalaciones. También se muestran automáticamente '
+                                .'las fotos de los proyectos asociados a este servicio.')
+                            ->schema([
+                                PublicAssetUpload::image('path', 'images/services/galeria')
+                                    ->label('Foto')
+                                    ->required()
+                                    ->columnSpanFull(),
+                                TextInput::make('caption')
+                                    ->label('Pie de foto')
+                                    ->placeholder('Ej.: Hotel en El Poblado · 32 habitaciones')
+                                    ->maxLength(120)
+                                    ->columnSpanFull(),
+                            ])
+                            ->reorderable()
+                            ->collapsible()
+                            ->defaultItems(0)
+                            ->maxItems(24)
+                            ->columnSpanFull(),
                         Grid::make(2)
                             ->schema([
                                 TextInput::make('price_from')

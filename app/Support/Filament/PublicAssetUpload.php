@@ -67,4 +67,29 @@ final class PublicAssetUpload
 
         return $upload;
     }
+
+    /** Peso máximo del video en KB (igual al límite temporal de Livewire: 12 MB). */
+    public const VIDEO_MAX_KB = 12288;
+
+    /**
+     * Video corto (mp4/webm) guardado tal cual en /public, sin marca de agua.
+     */
+    public static function video(string $field, string $directory): FileUpload
+    {
+        return FileUpload::make($field)
+            ->disk('public_assets')
+            ->directory($directory)
+            ->visibility('public')
+            ->acceptedFileTypes(['video/mp4', 'video/webm'])
+            ->maxSize(self::VIDEO_MAX_KB)
+            ->getUploadedFileNameForStorageUsing(
+                fn (TemporaryUploadedFile $file): string => Str::slug(
+                    pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)
+                ) . '.' . (strtolower($file->getClientOriginalExtension()) === 'webm' ? 'webm' : 'mp4')
+            )
+            ->helperText(
+                'MP4 o WebM, horizontal, de 8 a 15 segundos, sin audio y de máximo 12 MB '
+                .'(ideal: 720p y menos de 4 MB para que cargue rápido en celular).'
+            );
+    }
 }

@@ -143,6 +143,12 @@ class HomeCoverForm
                 ->maxLength(180)
                 ->default('Instalación de cámaras de seguridad y sistemas tecnológicos en Medellín')
                 ->helperText('Describe la foto para accesibilidad y SEO.'),
+            PublicAssetUpload::video('video', 'videos/portadas')
+                ->label('Video corto de portada (opcional)')
+                ->helperText('Se reproduce en bucle, sin sonido, detrás del título. La foto de arriba se muestra '
+                    .'mientras carga, en celulares con ahorro de datos y si el visitante prefiere menos animación. '
+                    .'MP4 o WebM, 8–15 s, máximo 12 MB.')
+                ->columnSpanFull(),
         ];
     }
 

@@ -40,8 +40,11 @@
             @endif
         </div>
         <div class="hero-image">
-            <div class="hero-img-wrap glass-card">
+            <div class="hero-img-wrap glass-card{{ $cover->video_url ? ' hero-img-wrap--video' : '' }}">
                 <img src="{{ $cover->image_url }}" alt="{{ $cover->image_alt ?: $cover->title }}" loading="eager" />
+                @if($cover->video_url)
+                    <x-ambient-video :src="$cover->video_url" :poster="$cover->image_url" class="hero-video" />
+                @endif
             </div>
         </div>
     </div>
