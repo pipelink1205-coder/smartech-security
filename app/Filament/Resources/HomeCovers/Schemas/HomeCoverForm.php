@@ -4,6 +4,7 @@ namespace App\Filament\Resources\HomeCovers\Schemas;
 
 use App\Models\HomeCover;
 use App\Support\Filament\PublicAssetUpload;
+use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
@@ -54,6 +55,9 @@ class HomeCoverForm
                         Tab::make('Botones y franja')
                             ->icon(Heroicon::OutlinedCursorArrowRays)
                             ->schema(self::accionesTab($defaults)),
+                        Tab::make('Rotación')
+                            ->icon(Heroicon::OutlinedArrowPath)
+                            ->schema(self::rotacionTab()),
                         Tab::make('Publicación')
                             ->icon(Heroicon::OutlinedCalendarDays)
                             ->schema(self::publicacionTab()),
@@ -191,6 +195,47 @@ class HomeCoverForm
                         ->default($defaults->strip_highlights)
                         ->helperText('Vacío = se usan los destacados institucionales.'),
                 ]),
+        ];
+    }
+
+    /** @return list<\Filament\Schemas\Components\Component> */
+    protected static function rotacionTab(): array
+    {
+        return [
+            Placeholder::make('guia_rotacion')
+                ->label('')
+                ->content(new HtmlString(
+                    '<p class="text-sm text-gray-600 dark:text-gray-400">'
+                    .'El recuadro de la portada empieza con la foto de portada y luego rota automáticamente. '
+                    .'Usa la <strong>primera fuente marcada que tenga contenido</strong>: si hay ofertas o novedades vigentes, muestra esas; '
+                    .'si no, los servicios del inicio; si no, fotos de proyectos.'
+                    .'</p>'
+                ))
+                ->columnSpanFull(),
+            Grid::make(3)->schema([
+                Toggle::make('rotate_enabled')
+                    ->label('Rotar imágenes')
+                    ->default(true)
+                    ->helperText('Apagado = solo la foto de portada.'),
+                TextInput::make('rotate_interval')
+                    ->label('Segundos por imagen')
+                    ->numeric()
+                    ->minValue(\App\Support\HeroSlides::MIN_INTERVAL)
+                    ->maxValue(\App\Support\HeroSlides::MAX_INTERVAL)
+                    ->default(6),
+                TextInput::make('rotate_max')
+                    ->label('Máximo de imágenes')
+                    ->numeric()
+                    ->minValue(1)
+                    ->maxValue(\App\Support\HeroSlides::MAX_SLIDES)
+                    ->default(5)
+                    ->helperText('Además de la foto de portada.'),
+            ]),
+            CheckboxList::make('rotate_sources')
+                ->label('Qué mostrar (en este orden de preferencia)')
+                ->options(\App\Support\HeroSlides::SOURCES)
+                ->default(array_keys(\App\Support\HeroSlides::SOURCES))
+                ->columnSpanFull(),
         ];
     }
 

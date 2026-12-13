@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\HeroSlides;
 use App\Support\PublicMedia;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -27,6 +28,7 @@ class HomeCover extends Model
     protected $fillable = [
         'name', 'slug', 'kind', 'badge', 'title', 'subtitle',
         'image', 'image_alt', 'video',
+        'rotate_enabled', 'rotate_interval', 'rotate_max', 'rotate_sources',
         'cta_primary_label', 'cta_primary_url',
         'cta_secondary_label', 'cta_secondary_url',
         'strip_label', 'strip_highlights', 'stats',
@@ -37,6 +39,10 @@ class HomeCover extends Model
     protected $casts = [
         'strip_highlights' => 'array',
         'stats' => 'array',
+        'rotate_enabled' => 'boolean',
+        'rotate_interval' => 'integer',
+        'rotate_max' => 'integer',
+        'rotate_sources' => 'array',
         'is_published' => 'boolean',
         'is_fallback' => 'boolean',
         'priority' => 'integer',
@@ -254,6 +260,33 @@ class HomeCover extends Model
         $path = public_path($fallback);
 
         return asset($fallback).'?v='.(@filemtime($path) ?: time());
+    }
+
+    public function rotationEnabled(): bool
+    {
+        return $this->rotate_enabled ?? true;
+    }
+
+    /** Segundos entre diapositivas, acotado a un rango cómodo de leer. */
+    public function rotationInterval(): int
+    {
+        return max(HeroSlides::MIN_INTERVAL, min(HeroSlides::MAX_INTERVAL, (int) ($this->rotate_interval ?: 6)));
+    }
+
+    public function rotationMax(): int
+    {
+        return max(1, min(HeroSlides::MAX_SLIDES, (int) ($this->rotate_max ?: 5)));
+    }
+
+    /** @return list<string> Fuentes en orden de preferencia (por defecto todas). */
+    public function rotationSources(): array
+    {
+        $chosen = is_array($this->rotate_sources) ? $this->rotate_sources : array_keys(HeroSlides::SOURCES);
+
+        return array_values(array_filter(
+            array_keys(HeroSlides::SOURCES),
+            fn (string $source) => in_array($source, $chosen, true)
+        ));
     }
 
     /** Video corto de portada (mp4/webm en /public), o null para mostrar solo la foto. */

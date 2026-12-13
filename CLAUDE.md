@@ -32,6 +32,7 @@ php artisan config:clear && php artisan route:clear && php artisan view:clear
 | Contacto contextual por servicio | `app/Livewire/ServiceLeadForm.php` + preguntas en **`config/lead-forms.php`** + `components/service-contact.blade.php` |
 | Nicho unidades residenciales (PH) | contenido en **`config/propiedad-horizontal.php`**, lógica en `app/Support/PropiedadHorizontal.php`, controlador `PropiedadHorizontalController`, vistas `resources/views/pages/ph/*`, form `app/Livewire/PhDiagnosticForm.php` |
 | Video de portada / por servicio y galería "Así se ve instalado" | campos `video` (HomeCover, Service) y `gallery` (Service); componentes `ambient-video`, `service-gallery`; JS `public/js/media.js`; rutas de archivos con `app/Support/PublicMedia.php` |
+| Recuadro rotativo de la portada | `app/Support/HeroSlides.php` (portada → ofertas/novedades → servicios → fotos), pestaña "Rotación" en Portadas, `public/js/hero-slider.js` |
 | Carrusel de servicios en el inicio | `components/services-carousel.blade.php` + `public/js/carousel.js` (reutilizable) |
 | Publicaciones (noticias, ofertas, promociones) | modelo `Post`, recurso Filament `Posts`, `PostController` (`/novedades`, `/novedades/{slug}`), franja del inicio `components/posts-strip`, franja dentro del servicio `components/service-promo` |
 | Barra de acción móvil | `resources/views/components/mobile-cta.blade.php` |
