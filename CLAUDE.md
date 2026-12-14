@@ -37,7 +37,7 @@ php artisan config:clear && php artisan route:clear && php artisan view:clear
 | Publicaciones (noticias, ofertas, promociones) | modelo `Post`, recurso Filament `Posts`, `PostController` (`/novedades`, `/novedades/{slug}`), franja del inicio `components/posts-strip`, franja dentro del servicio `components/service-promo` |
 | Barra de acción móvil | `resources/views/components/mobile-cta.blade.php` |
 | Leads / cotizaciones | modelo `Quote` (todos los formularios guardan aquí) + recurso Filament `Quotes` |
-| Despliegue | **`bash deploy.sh`** en el VPS (git pull, composer si cambió el lock, migrate, ServiceSeeder, `optimize:clear`, `queue:restart`, permisos). `deploy-iis.bat` es del servidor IIS anterior: **obsoleto** |
+| Despliegue | **`sudo bash deploy.sh`** en el VPS (git pull, composer, `npm run build` de los assets del panel, carpetas de escritura incl. `public/videos` y `public/images/novedades`, migrate + seeders, permisos, `config/route/view/event:cache`, recarga de PHP-FPM y de la cola). Si agregas una carpeta nueva de subidas en `public/`, súmala al `mkdir` y al `chown` del script. `deploy-iis.bat` es del servidor IIS anterior: **obsoleto** |
 
 ### Nicho unidades residenciales
 
